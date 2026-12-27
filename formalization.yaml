@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unequal letter frequencies in smooth sequences over two letters of different parity"
+  description: >-
+    A sequence over {1, b} is smooth if one can pass to its sequence of run lengths again and again
+    without leaving the alphabet. Let b = 8k with k >= 1. This project proves that there is exactly one
+    sequence over {1, b} that starts with b, whose derivative starts with 1, and whose second derivative
+    is the sequence itself. It is smooth, morphic and linearly recurrent, and the letter b has in it a
+    uniform frequency that is irrational and lies between (4k-1)/(8k-1) and 1/2. The sequence with the
+    two letters exchanged is smooth too and has the complementary frequency. So the share of the letter
+    b in smooth words has no limit, some smooth words are not factors of the sequence, and the space of
+    the two-sided sequences whose factors are smooth words is neither minimal nor uniquely ergodic. This
+    refutes, for these alphabets, conjectures of Cassaigne and Henry. The proof is a table of 24
+    symbols. The result says nothing about other alphabets, in particular nothing about the Kolakoski
+    sequence, which is over {1, 2}. Discovery, paper and Lean files were made with AI tools, directed by
+    the author. No person has checked the proof line by line.
+  authors:
+    - "Johnny Paglino"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Johnny Paglino"
+
+classification:
+  arxiv: ["math.CO", "math.DS"]
+  msc2020: ["68R15", "37B10"]
+
+sources:
+  - title: "Unequal letter frequencies in smooth sequences over two letters of different parity"
+    authors:
+      - "Johnny Paglino"
+    id: "hexagon:2612.09337"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Theorems 1 and 2, all parts. The author's ORCID is 0009-0004-6768-9612. The author of the paper is
+      also the author of this formalization.
+    author_endorsement: "participated"
+  - title: "Smooth sequences over two letters of same parity"
+    authors:
+      - "Julien Cassaigne"
+      - "Raphaël Henry"
+    id: "arXiv:2611.38850v2"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Source of the definitions of finite derivatives and smooth words, used here for the alphabet
+      {1, b}, and of Conjectures 1.20 and 1.21, parts of which are refuted here for b = 8k.
+  - title: "The complexity of smooth words over binary alphabets"
+    authors:
+      - "Julien Cassaigne"
+      - "Raphaël Henry"
+    id: "arXiv:2603.10733v7"
+    type: "paper"
+    relationship: "background"
+    note: "Source of Conjecture 1.16, which is refuted here for the alphabets {1, 8k}."
+
+status:
+  scope: >-
+    Formalized with full proofs: Theorems 1 and 2 of the paper, with every lemma that they need. The
+    paper quotes three results that are proved here: linear recurrence and uniform frequencies of fixed
+    points of primitive substitutions, in the form needed, and the fact that every factor of a smooth
+    sequence is a smooth word. Not formalized: the decimals of the frequency for b = 8, 16, 24, 32, the
+    worked example b = 8, and the converse that every smooth word is a factor of a smooth sequence,
+    which is not used. The conjectures of Cassaigne and Henry are not stated in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean files from the written proof and checked them with Lean 4.36.0 and
+        Mathlib v4.36.0. The part needed here was then moved to Lean's module system, and the statement
+        file, the step from sequences to finite words and the documentation were added.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "one local computer for the Lean checks"
+      prompting_notes: >-
+        The agents were asked to formalize the published statements with their constants, without sorry,
+        native_decide or added axioms.
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was discovered with AI research tools, directed by the author. The text of the paper was
+    written mainly by AI tools. The Lean files and this metadata were written by AI tools. The author
+    chose the goals and is responsible for the publication.
+
+fidelity:
+  divergences: >-
+    Terms, positions and runs are numbered from 0, as in the paper. A smooth sequence is given by a
+    sequence of successive derivatives. The finite derivative is stated for the alphabet {1, b} only.
+    Linear recurrence is stated for factors of length exactly L n, which is equivalent to length at
+    least L n. The bound O(n) is stated as at most C n for n >= 1. "Not minimal" is stated as: the space
+    is a subshift that contains a different subshift. "Not uniquely ergodic" is stated as: there are two
+    different invariant probability measures. No other divergences are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), a separate session"
+  notes: >-
+    A separate AI session compared the definitions and statements of Challenge.lean, and this metadata,
+    with the paper, and found no difference beyond those listed under fidelity. It did not read the Lean
+    proofs line by line.
+    No person has checked the proof line by line, and there has been no peer review. AI systems refereed
+    the written proof; the author has read the abstract and the overview of the argument and relies on
+    the formal proof for the details.
+
+alignment:
+  namespace: "SmoothWords"
+  statements:
+    - source: "Theorem 1, existence and uniqueness"
+      lean: "SmoothWords.existsUnique_isPeriodTwo"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, smoothness"
+      lean: "SmoothWords.isSmooth"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(a)"
+      lean: "SmoothWords.isMorphic"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(b), linear recurrence"
+      lean: "SmoothWords.isLinearlyRecurrent"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(b), number of factors"
+      lean: "SmoothWords.complexity"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(c)"
+      lean: "SmoothWords.frequency"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 1.1, factors of smooth sequences are smooth words"
+      lean: "SmoothWords.isSmoothWord_of_mem_language"
+      module: "Solution"
+      status: "proved"
+      note: "Quoted in the paper from Cassaigne and Henry. Proved here for every alphabet {1, b} with b >= 2."
+    - source: "Theorem 2(a), smoothness of the complement"
+      lean: "SmoothWords.isSmooth_complement"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2(a), frequency in the complement"
+      lean: "SmoothWords.frequency_complement"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2(a), last sentence"
+      lean: "SmoothWords.no_limit_of_frequencies"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2(b), first sentence"
+      lean: "SmoothWords.not_language_subset"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2(b), last sentence"
+      lean: "SmoothWords.exists_isSmoothWord_not_mem_language"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2(c), not minimal"
+      lean: "SmoothWords.smoothShift_not_minimal"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2(c), not uniquely ergodic"
+      lean: "SmoothWords.smoothShift_not_uniquelyErgodic"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2(d)"
+      lean: "SmoothWords.exists_reverse_not_mem_language"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.

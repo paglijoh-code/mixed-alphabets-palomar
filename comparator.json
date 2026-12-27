@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SmoothWords.existsUnique_isPeriodTwo",
+    "SmoothWords.isSmooth",
+    "SmoothWords.isMorphic",
+    "SmoothWords.isLinearlyRecurrent",
+    "SmoothWords.complexity",
+    "SmoothWords.frequency",
+    "SmoothWords.isSmoothWord_of_mem_language",
+    "SmoothWords.isSmooth_complement",
+    "SmoothWords.frequency_complement",
+    "SmoothWords.no_limit_of_frequencies",
+    "SmoothWords.not_language_subset",
+    "SmoothWords.exists_isSmoothWord_not_mem_language",
+    "SmoothWords.smoothShift_not_minimal",
+    "SmoothWords.smoothShift_not_uniquelyErgodic",
+    "SmoothWords.exists_reverse_not_mem_language"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
